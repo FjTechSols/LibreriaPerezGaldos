@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Shield, Lock, Eye, Database, Mail, AlertCircle } from 'lucide-react';
+import { Shield, Lock, Eye, Database, Mail, AlertCircle, Smartphone, Clock, Trash2 } from 'lucide-react';
 import '../styles/pages/PolicyPages.css';
 
 export default function PrivacyPolicy() {
@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
         <div className="policy-header">
           <Shield size={48} className="policy-icon" />
           <h1>Política de Privacidad</h1>
-          <p className="policy-date">Última actualización: 3 de octubre de 2025</p>
+          <p className="policy-date">Última actualización: 21 de octubre de 2026</p>
         </div>
 
         <div className="policy-content">
@@ -91,6 +91,53 @@ export default function PrivacyPolicy() {
             </ul>
             <p className="contact-info">
               Para ejercer cualquiera de estos derechos, contáctanos en: <a href="mailto:libreria@perezgaldos.com">libreria@perezgaldos.com</a>
+            </p>
+          </section>
+
+          <section className="policy-section">
+            <div className="section-header">
+              <Smartphone size={24} />
+              <h2>Aplicación Móvil</h2>
+            </div>
+            <p>
+              La aplicación de Librería Pérez Galdós para Android usa la misma cuenta que esta web y trata los mismos
+              datos, con las mismas finalidades descritas en esta política:
+            </p>
+            <ul>
+              <li><strong>Cuenta y perfil:</strong> nombre de usuario, nombre, correo electrónico, teléfono, dirección y, si la indicas, fecha de nacimiento</li>
+              <li><strong>Compras y actividad:</strong> pedidos, carrito, favoritos, reservas (con el teléfono de contacto que indiques) y avisos sobre tus pedidos y reservas</li>
+              <li><strong>Pagos:</strong> el pago se realiza en la página segura de esta web a través de nuestro procesador de pagos; la aplicación no recibe ni guarda datos de tarjetas</li>
+              <li><strong>Cámara:</strong> solo la usa el personal de la librería para leer códigos de barras de los libros; los clientes no necesitan concederla</li>
+              <li><strong>En tu teléfono:</strong> la aplicación guarda tu sesión, tu carrito y tu preferencia de apariencia (modo claro u oscuro)</li>
+              <li><strong>Actualizaciones:</strong> para descargar actualizaciones, la aplicación consulta a nuestro proveedor de distribución datos técnicos como la versión instalada y la plataforma</li>
+            </ul>
+            <p>
+              La aplicación no muestra publicidad ni utiliza herramientas de seguimiento o analítica de terceros.
+              Los datos se transmiten cifrados y se almacenan en nuestros proveedores de alojamiento con acceso restringido.
+            </p>
+          </section>
+
+          <section className="policy-section">
+            <div className="section-header">
+              <Clock size={24} />
+              <h2>Conservación de los Datos</h2>
+            </div>
+            <ul>
+              <li>Los datos de tu cuenta se conservan mientras la mantengas activa.</li>
+              <li>Los pedidos y las facturas se conservan durante los plazos que exige la normativa mercantil y fiscal, aunque elimines tu cuenta; en ese caso se guardan sin tus datos de perfil.</li>
+              <li>Los avisos, el carrito y los favoritos se eliminan al eliminar la cuenta.</li>
+            </ul>
+          </section>
+
+          <section className="policy-section">
+            <div className="section-header">
+              <Trash2 size={24} />
+              <h2>Eliminar tu Cuenta</h2>
+            </div>
+            <p>
+              Puedes eliminar tu cuenta en cualquier momento desde la web (Ajustes → Seguridad) o desde la aplicación
+              (Mi cuenta → Eliminar mi cuenta). El borrado es inmediato. Consulta los pasos y qué datos se eliminan en
+              la página <Link to="/eliminar-cuenta">Eliminar tu cuenta</Link>.
             </p>
           </section>
 
