@@ -6,6 +6,7 @@ import { InvoicesManager } from '../components/admin/invoices/InvoicesManager';
 import { OrdersManager } from '../components/admin/orders/OrdersManager';
 import { ReservationManager } from '../components/admin/ReservationManager';
 import { GestionClientes } from '../components/admin/clients/GestionClientes';
+import { GestionAgenda } from '../components/admin/agenda/GestionAgenda';
 import { MetadataManager } from '../components/admin/metadata/MetadataManager';
 
 // ... other imports ... 
@@ -35,6 +36,7 @@ import { CoverSearchTool } from '../components/admin/books/CoverSearchTool';
 
 import { 
   Users as UsersIcon, 
+  BookUser,
   FileText, 
   LogOut, 
   Menu, 
@@ -70,7 +72,7 @@ import { getPendingReservationsCount } from '../services/reservationService';
 import { getUnreadOrdersCount, getUnreadReservationsCount, getUnreadInvoicesCount } from '../services/notificationService';
 import { AdminNotificationCenter } from '../components/admin';
 
-type AdminSection = 'dashboard' | 'books' | 'invoices' | 'orders' | 'reservations' | 'clients' | 'marketing' | 'discounts' | 'isbn' | 'titles' | 'covers' | 'metadata' | 'notifications';
+type AdminSection = 'dashboard' | 'books' | 'invoices' | 'orders' | 'reservations' | 'clients' | 'agenda' | 'marketing' | 'discounts' | 'isbn' | 'titles' | 'covers' | 'metadata' | 'notifications';
 
 export function AdminDashboard() {
   const { user, logout, isAdmin } = useAuth();
@@ -513,6 +515,15 @@ export function AdminDashboard() {
                   <UsersIcon size={20} className="nav-item-icon" />
                   {!isSidebarCollapsed && <span className="nav-item-text">Clientes</span>}
                 </button>
+
+                <button
+                  onClick={() => handleSectionChange('agenda')}
+                  className={`nav-item ${activeSection === 'agenda' ? 'active' : ''}`}
+                  title={isSidebarCollapsed ? 'Agenda' : ''}
+                >
+                  <BookUser size={20} className="nav-item-icon" />
+                  {!isSidebarCollapsed && <span className="nav-item-text">Agenda</span>}
+                </button>
                 
                 <button
                   onClick={() => handleSectionChange('metadata')}
@@ -658,6 +669,7 @@ export function AdminDashboard() {
               activeSection === 'orders' ? 'Pedidos' :
               activeSection === 'reservations' ? 'Buzón de Reservas' :
               activeSection === 'clients' ? 'Clientes' :
+              activeSection === 'agenda' ? 'Agenda de contactos' :
               activeSection === 'metadata' ? 'Gestión de Metadatos' :
               activeSection}
           </h1>
@@ -762,6 +774,7 @@ export function AdminDashboard() {
              {activeSection === 'orders' && <OrdersManager onOrdersChange={fetchUnreadCount} />}
              {activeSection === 'reservations' && <ReservationManager />}
              {activeSection === 'clients' && <GestionClientes />}
+             {activeSection === 'agenda' && <GestionAgenda />}
              
              {/* Marketing */}
              {activeSection === 'marketing' && <BannerManager />}

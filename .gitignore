@@ -64,3 +64,6 @@ analysis_results.txt
 .vercel/
 output/
 tmp/
+
+# Datos personales (agenda de contactos)
+maintenance/datos_privados/
