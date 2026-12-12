@@ -58,7 +58,8 @@ export function GestionAgenda() {
   const filtered = useMemo(() => {
     const q = norm(search.trim());
     if (!q) return contactos;
-    const qd = digits(q);
+    // Solo si lo escrito parece un teléfono: "clave 0000" no debe coincidir con teléfonos que contengan 0000.
+    const qd = /^[\d\s+().-]+$/.test(q) ? digits(q) : '';
     return contactos.filter(c =>
       norm(c.nombre).includes(q) || norm(c.email).includes(q) || norm(c.notas).includes(q) ||
       (qd.length >= 3 && (digits(c.telefono).includes(qd) || digits(c.telefono2).includes(qd))) ||
